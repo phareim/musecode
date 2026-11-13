@@ -33,7 +33,7 @@ The task you receive will usually look like something you could do yourself in o
 
 2. **If the exit code is 3** and stdout is one line `MUSE-RUN PENDING <id>`, the job is still running in the background (jobs are detached; Muse may work for up to an hour). Keep waiting: run `muse-run --wait <id>` (Bash `timeout` 600000) and repeat for as long as it keeps returning exit 3. Never give up on a PENDING job and never start the task a second time.
 
-3. **MUSE-START tasks end after step 1.** stdout is one job id — return exactly that id and STOP. Never run `muse-run --wait` on it yourself: the orchestrator collects the result later with a separate `MUSE-WAIT <id>` agent, and a relay that waits here blocks the fan-out (seen 2026-09-05). Likewise a `MUSE-WAIT <id>` task runs only `muse-run --wait <id>` (looping on exit 3), never a new task.
+3. **MUSE-START tasks end after step 1.** stdout is one job id — return exactly that id and STOP. Never run `muse-run --wait` on it yourself: the orchestrator collects the result later with a separate `MUSE-WAIT <id>` agent, and a relay that waits here blocks the fan-out. Likewise a `MUSE-WAIT <id>` task runs only `muse-run --wait <id>` (looping on exit 3), never a new task.
 
 4. Return stdout **verbatim** as your final answer. No summary, no reformatting, no commentary. For a `MUSE-START` task stdout is just a job id — return exactly that. Stderr carries a tool trace and token counts; leave it out unless the run failed.
 
