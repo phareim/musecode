@@ -1,5 +1,5 @@
 ---
-description: "Ultracode" on Muse Spark 1.3 (free) — orchestrate the task as a Workflow where every fan-out agent is the `muse` relay (agentType 'muse'), so the work itself runs on Muse via opencode at zero token cost and Claude only scopes, orchestrates and judges. Trigger on /musecode, "muse code", "kjør dette på muse", "fan out on muse".
+description: "Run a Claude Workflow with Muse Spark workers via muse-run. Use for /musecode or an explicit request to fan out on Muse."
 ---
 
 The user wants the task after `/musecode` done the ultracode way — decomposed and run across many subagents — but with **Meta Muse Spark 1.3** (free, OpenCode Zen) doing the work instead of Claude. This command is the explicit opt-in for the Workflow tool.
